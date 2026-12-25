@@ -1,0 +1,85 @@
+/* Shared by round 5, round 6 and the section options. A section never names a font or a
+   button shape: it asks for --disp and .act, and the skin (skin-5 or skin-6) answers. */
+:root{--ink:#141110;--ink2:#221C19;--brown:#4E271C;--blue:#55606B;--fawn:#C6A68F;--rust:#A9491F;--rustd:#8F3B16;--tan:#D98B4E;--paper:#ECE3D6;--cream:#F1E8DC;--card:#FBF7EF}
+.skin-5{--ground:var(--paper);--disp:Besley,"Bookman Old Style",Georgia,serif;--dw:500;--tt:none;--dl:1.04;--ds:1;--dtr:-.02em;--body:"IBM Plex Sans",system-ui,sans-serif}
+.skin-6{--ground:var(--cream);--disp:Anton,Impact,sans-serif;--dw:400;--tt:uppercase;--dl:.95;--ds:1.28;--dtr:0;--body:Jost,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 17px/1.5 var(--body)}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}.on-ink :focus-visible,.on-brown :focus-visible,.on-rust :focus-visible{outline-color:var(--fawn)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);color:var(--ink);padding:12px 16px;min-height:44px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.sx{--bg:var(--ground);--fg:var(--ink);--mut:#54443A;--ac:var(--rust);--act:var(--rustd);background:var(--bg);color:var(--fg);container-type:inline-size;position:relative}
+.on-ink{--bg:var(--ink);--fg:var(--cream);--mut:#C9B5A4;--ac:var(--tan);--act:var(--tan);background:var(--bg);color:var(--fg)}
+.on-brown{--bg:var(--brown);--fg:var(--cream);--mut:#D9C3B1;--ac:var(--tan);--act:var(--tan);background:var(--bg);color:var(--fg)}
+.on-rust{--bg:var(--rust);--fg:#FFF8EE;--mut:#FBE6D6;--ac:var(--ink);--act:#FFF8EE;background:var(--bg);color:var(--fg)}
+.on-fawn{--bg:var(--fawn);--fg:var(--ink);--mut:#3E2C22;--ac:var(--brown);--act:var(--brown);background:var(--bg);color:var(--fg)}
+.disp{font-family:var(--disp);font-weight:var(--dw);text-transform:var(--tt);line-height:var(--dl);letter-spacing:var(--dtr);text-wrap:balance}
+.h2{font-size:calc(var(--ds)*clamp(34px,4.6cqi,72px))}
+.h3{font-size:calc(var(--ds)*clamp(21px,2cqi,28px))}
+.mut{color:var(--mut)}.sm{font-size:14.5px;line-height:1.45}
+.todo{color:var(--mut);font-style:italic}
+.sample{font-size:13.5px;line-height:1.4;color:var(--mut)}
+
+/* ---- buttons: one main action per group, the rest are links ---- */
+a[href^="tel:"]{white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin-top:26px}
+.act{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:52px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.15;color:var(--afg,var(--card));--abg:var(--ink)}
+.on-ink .act,.on-brown .act{--abg:var(--cream);--afg:var(--ink)}.on-rust .act{--abg:var(--ink);--afg:var(--card)}
+.act::before,.act::after{content:"";position:absolute;inset:0;z-index:-1}
+/* round 5: the end of a leather collar, with its holes. Hover pulls it one hole through */
+.skin-5 .act{padding:10px 104px 10px 20px;border-radius:2px 26px 26px 2px}
+.skin-5 .act::before{background:var(--abg);border-radius:inherit;transition:background .2s}
+.skin-5 .act::after{inset:0 26px 0 auto;width:62px;background:radial-gradient(circle at 6px 50%,var(--ahole,var(--bg,var(--ground))) 3.6px,transparent 4.2px) 0 0/22px 100% repeat-x;clip-path:inset(0 0 0 0);transition:background-position .28s cubic-bezier(.2,.8,.2,1)}
+.skin-5 .act:hover::after{background-position:22px 0}.skin-5 .act:hover{--abg:var(--rust);--afg:#fff}.skin-5 .act:active::after{background-position:11px 0}
+.skin-5 .on-rust .act:hover{--abg:var(--brown)}
+/* round 6: a signpost plank. It points where the action goes and levels out on hover */
+.skin-6 .act{padding:10px 46px 10px 22px;min-height:56px;font:400 21px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.015em;rotate:-1.6deg;transform-origin:0 50%;transition:rotate .25s cubic-bezier(.2,.8,.2,1)}
+.skin-6 .act{--abg:var(--rust);--afg:#FFF8EE}.skin-6 .on-brown .act,.skin-6 .on-ink .act{--abg:var(--rust);--afg:#FFF8EE}.skin-6 .on-rust .act{--abg:var(--ink);--afg:var(--cream)}
+.skin-6 .act::before{background:var(--abg);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);transition:background .2s}
+.skin-6 .act::after{display:none}
+.skin-6 .act.down::before{clip-path:polygon(0 0,100% 0,100% 78%,calc(50% + 24px) 78%,50% 100%,calc(50% - 24px) 78%,0 78%)}.skin-6 .act.down{padding:10px 24px 24px;min-height:68px;transform-origin:50% 0}
+.skin-6 .act:hover{rotate:0deg;--abg:var(--ink);--afg:var(--cream)}.skin-6 .on-ink .act:hover,.skin-6 .on-brown .act:hover{--abg:var(--cream);--afg:var(--ink)}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:7px;transition:text-decoration-thickness .15s,text-underline-offset .15s}
+.lnk:hover{text-decoration-thickness:5px;text-underline-offset:6px}
+.ext::after{content:"";flex:none;width:.62em;height:.62em;margin-left:.45em;background:currentColor;clip-path:polygon(22% 0,100% 0,100% 78%,82% 78%,82% 31%,13% 100%,0 87%,69% 18%,22% 18%)}
+.skin-6 .act.ext::after{display:block;position:static;background:currentColor}
+
+/* ---- pedigree bracket: works for any number of children ---- */
+.br{--bw:3px;--bc:var(--ac);--bi:30px;display:flex;flex-direction:column;justify-content:center;position:relative;padding-left:var(--bi)}
+.br::before{content:"";position:absolute;left:0;width:var(--bi);top:calc(50% - var(--bw)/2);height:var(--bw);background:var(--bc)}
+.br>*{position:relative;padding-left:var(--bi)}
+.br>*::before{content:"";position:absolute;left:0;top:calc(50% - var(--bw)/2);width:calc(var(--bi) - 10px);height:var(--bw);background:var(--bc)}
+.br{gap:var(--gp,0px)}.br>*::after{content:"";position:absolute;left:0;top:0;bottom:calc(-1*var(--gp,0px));width:var(--bw);background:var(--bc)}
+.br>*:first-child::after{top:calc(50% - var(--bw)/2)}.br>*:last-child::after{bottom:calc(50% - var(--bw)/2)}.br>*:only-child::after{display:none}
+
+/* ---- litter tally: one collar per puppy ---- */
+.tally{display:flex;flex-wrap:wrap;gap:14px 34px}
+.tally div{display:flex;flex-direction:column-reverse;gap:6px}
+.tally dt{font-size:15px}.tally dd{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:var(--dw);font-size:calc(var(--ds)*30px);line-height:1}
+.collars{display:inline-flex;flex-wrap:wrap;gap:5px;max-width:210px}
+.collars svg{width:30px;height:21px;overflow:visible;fill:none;stroke:var(--ac);stroke-width:5}.collars svg rect{fill:var(--fg);stroke:none}
+.tally .res svg{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:3 2.4}.tally .res svg rect{fill:none}
+
+/* ---- lightbox and dialogs ---- */
+dialog{border:0;color:inherit;max-width:none;max-height:none}
+.lb{position:fixed;inset:0;width:100vw;height:100dvh;background:#0d0a09;color:var(--cream);padding:0}
+.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px clamp(14px,3vw,34px);min-height:64px}
+.lb-top button{margin-right:-11px}.lb-bot{text-align:center}
+.lb-fr{display:grid;place-items:center;min-height:0;padding:0 clamp(0px,3vw,34px)}
+.lb-fr img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}.lb-fr iframe{width:min(100%,calc((100dvh - 190px)*16/9));aspect-ratio:16/9;border:0;background:#000}
+.lb :focus-visible{outline-color:var(--tan)}
+
+/* ---- the "Design preview" label: only on the prototypes, fixed at the right, a quarter of the way down ---- */
+.tagp{position:fixed;z-index:39;right:0;top:25%;opacity:.5;pointer-events:none;background:var(--blue);color:#fff;padding:5px 12px;font-size:14px}
+@media print{.tagp{display:none}}
+
+/* ---- icon buttons ---- */
+.ic{display:block;flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6}
+.xb{display:inline-grid;place-items:center;min-width:52px;min-height:52px}.xb[hidden]{display:none}.xb .ic{width:30px;height:30px;transition:rotate .3s cubic-bezier(.2,.8,.2,1),translate .2s}
+.xb:hover .ic{color:var(--ac,var(--tan))}[data-x]:hover .ic,.lb-x:hover .ic{rotate:90deg}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

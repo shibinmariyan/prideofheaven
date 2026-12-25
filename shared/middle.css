@@ -1,0 +1,8 @@
+/* The optional section between About and the litters. Markup: middle.js */
+.fq{padding:clamp(50px,6cqi,96px) clamp(16px,3cqi,40px)}.fq ul{margin:clamp(14px,2cqi,28px) 0}.fq li{border-top:3px solid color-mix(in srgb,currentColor 26%,transparent)}.fq li:last-child{border-bottom:3px solid color-mix(in srgb,currentColor 26%,transparent)}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:clamp(12px,1.5cqi,22px) 0;font-size:calc(var(--ds)*clamp(25px,3.9cqi,62px));transition:color .2s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.fq button span{text-wrap:balance}.fq .paw{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.55;transition:scale .4s cubic-bezier(.3,1.8,.5,1),rotate .4s}
+.fq button:hover{padding-left:16px}.fq [aria-pressed="true"]{color:var(--tan)}.fq [aria-pressed="true"] .paw{fill:currentColor;opacity:1;scale:1.12;rotate:-14deg}
+.fq-b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 40px}.fq-b>p:first-child{font-size:19px}.fq-b .acts{margin:0}
+.map .fq{padding-block:0}.map .fq{padding-inline:0}
+@container (max-width:760px){.fq-b>p:first-child{font-size:17px}}
