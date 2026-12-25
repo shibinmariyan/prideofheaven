@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-round="6">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pride of Heaven (design preview)</title><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="../shared/logo.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/600.css">
+<link rel="stylesheet" href="../shared/base.css?v=22"><link rel="stylesheet" href="../shared/sections.css?v=22"><link rel="stylesheet" href="../shared/pack.css?v=22"><link rel="stylesheet" href="../shared/hero.css?v=22"><link rel="stylesheet" href="../shared/middle.css?v=22"><link rel="stylesheet" href="../shared/steps.css?v=22"><link rel="stylesheet" href="../shared/words.css?v=22"><link rel="stylesheet" href="../shared/loader.css?v=22"><link rel="stylesheet" href="../shared/parts.css?v=22"><link rel="stylesheet" href="../shared/records.css?v=22"><link rel="stylesheet" href="../shared/cursor.css?v=22">
+<style>body{overflow-x:hidden}</style>
+</head>
+<body>
+<script src="../shared/loader.js?v=22"></script>
+<a class="skip" href="#rec">Skip to content</a>
+<div id="menu"></div><div class="tagp">Design preview</div>
+<div class="sx"><main class="r" id="rec"></main></div>
+<div class="sx" id="foot"></div>
+<script src="../shared/data.js?v=22"></script><script src="../shared/core.js?v=22"></script><script src="../shared/sections.js?v=22"></script><script src="../shared/pack.js?v=22"></script><script src="../shared/hero.js?v=22"></script><script src="../shared/middle.js?v=22"></script><script src="../shared/steps.js?v=22"></script><script src="../shared/words.js?v=22"></script><script src="../shared/wall.js?v=22"></script><script src="../shared/parts.js?v=22"></script>
+<script>
+POH.onHome=false;POH.places=[['top','Home','star'],['about','The kennel','about'],['owner','The breeder','breeder'],...POH.midPlace(),['litter','Puppies','puppies'],['gallery','Gallery','gallery'],['reviews','Reviews','reviews'],['visit','Visit us','visit']].map(([id,label,key])=>({id,label,key}));
+const view=POH.q.get('view')||'litters',key={litters:'puppies',litter:'puppies',dogs:'dogs',dog:'dogs',gallery:'gallery',reviews:'reviews'}[view]||'puppies';
+POH.at=POH.places.findIndex(p=>p.key===key);
+const mk=(k,d)=>POH.S[k][POH.q.get(k)]?POH.q.get(k):d,m=mk('menu','2');
+POH.fill(POH.$('#menu'),'menu',m);document.body.classList.add('has-m'+m,'lightnav');POH.fill(POH.$('#foot'),'footer',mk('footer','2'));
+</script>
+<script src="../shared/records.js?v=22"></script>
+</body></html>

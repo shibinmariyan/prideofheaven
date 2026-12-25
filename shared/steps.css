@@ -1,0 +1,29 @@
+/* About 1: how a puppy comes home, four sheets. Markup and motion: steps.js */
+.st{--tab:max(62px,min(11.5svh,5.8cqi));--wv:clamp(10px,1.3cqi,24px);--full:100svh}
+.st>h2{font-size:9.2cqi;line-height:1;white-space:nowrap;text-align:center;padding:clamp(56px,6.6cqi,120px) 0 clamp(40px,4.4cqi,80px)}.skin-5 .st>h2{font-size:7.6cqi}
+.st li{position:sticky;top:calc(var(--i)*var(--tab));height:calc(var(--full) - 3*var(--tab));display:grid;grid-template-columns:44fr 56fr;background:var(--bg);color:var(--fg)}
+/* a short rest with all four titles in view before the sheets move off */
+.st ol::after{content:"";display:block;height:28svh}
+.st-e{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:var(--wv);display:block}.st-e path{fill:var(--bg)}
+.st-t{display:flex;flex-direction:column;min-width:0;padding:0 2cqi 0 clamp(16px,3cqi,40px)}
+.st h3{flex:none;height:calc(var(--tab) - var(--wv));display:flex;align-items:center;font-size:min(calc((var(--tab) - var(--wv))*.88),4.1cqi);line-height:1;white-space:nowrap}.skin-5 .st h3{font-size:min(calc(var(--tab)*.5),3.1cqi)}
+.st-x{padding-top:clamp(8px,1.6svh,20px);opacity:calc(1 - var(--c,0)*1.3)}.st-x p{font-size:clamp(17px,1.25cqi,21px);max-width:36ch}.st-x p+p{margin-top:16px}
+.st .act{--abg:var(--ink);--afg:var(--cream)}
+.st-p{position:relative;flex:1;min-height:0;margin:8px 0 12px;overflow:hidden}.st-p i{position:absolute;opacity:.34}.go .st-p:not(.walked) i{opacity:0}
+.st-p svg{display:block;width:100%;height:100%;fill:currentColor}.go .st-p i::after{content:"";position:absolute;inset:0;border:2px solid currentColor;border-radius:50%;opacity:0}
+.st-m{position:relative;overflow:hidden;min-width:0}.st-m>img,.st-2 img{width:100%;height:100%;object-fit:cover}
+.go .st-m>img,.go .st-2 img{scale:calc(1.16 - .16*var(--e,1) + .1*var(--c,0));transform-origin:50% 40%}
+.st-m::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:calc(var(--c,0)*.62);pointer-events:none}
+.st-2{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:100%}.st-2 figure{position:relative;overflow:hidden;min-width:0;min-height:0}.st-2 figcaption{position:absolute;left:0;bottom:0;background:var(--bg);padding:.36em .6em .3em;font-size:calc(var(--ds)*clamp(16px,1.5cqi,24px))}
+.st-k{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:0 clamp(16px,3cqi,40px) clamp(16px,2cqi,32px) 0}
+.st-k>a{font-size:min(9.9cqi,25svh);line-height:1.12;white-space:nowrap;text-decoration:none}.skin-5 .st-k>a{font-size:8.4cqi}.st-k>a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.08em}
+.st-k>div{display:flex;align-items:flex-end;gap:20px;min-height:0}.st-k img{height:min(34svh,20cqi);width:auto}.st-k p{font-size:18px}
+/* short windows and the map of round 5: one sheet under the other */
+@media (max-height:640px){.st ol::after{display:none}.st li{position:relative;top:0;height:auto;min-height:340px}.st-m{min-height:300px}}
+.map .st ol::after{display:none}.map .st li{position:relative;top:0;height:320px}.map .st{--tab:62px}.map .st>h2{padding-top:0}.map .st-k>a{font-size:92px}.map .st-k img{height:170px}
+@container (max-width:760px){
+ .st{--full:calc(100svh - var(--barm,58px));--tab:58px}.st>h2,.skin-5 .st>h2{font-size:18.6cqi;line-height:.98;text-align:left;padding:48px 16px 40px}.skin-5 .st>h2{font-size:13cqi}.st>h2 span{display:block}
+ .st li{display:flex;flex-direction:column}.st-t{padding:0 16px;flex:none}.st h3,.skin-5 .st h3{font-size:min(38px,9.4cqi)}.skin-5 .st h3{font-size:min(28px,7cqi)}
+ .st-x{padding-top:2px}.st-x p+p{margin-top:8px}.st-p{display:none}.st-m{flex:1;min-height:0;margin-top:14px}
+ .st-k{padding:0 16px 18px;justify-content:flex-start;gap:10px}.st-k>a{font-size:17.2cqi}.skin-5 .st-k>a{font-size:14.6cqi}.st-k>div{flex:1;align-items:flex-end}.st-k img{height:100%;max-height:250px;width:auto;max-width:62cqi;object-fit:cover}.st-k p{font-size:16px}}
+@media (max-height:640px) and (max-width:760px){.st li{height:auto}.st-m{flex:none;height:62cqi}.st li.s3 .st-m{height:auto}.st-k img{height:auto}}

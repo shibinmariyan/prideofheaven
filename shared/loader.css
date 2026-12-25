@@ -1,0 +1,16 @@
+/* logo line art and the loader. Markup: loader.js */
+.lg-m{display:block;overflow:visible;fill:none;stroke:var(--gold,#D9BC85);stroke-width:5.4;stroke-miterlimit:6}.lg-m .wL,.lg-m .wR{transform-box:view-box}.lg-m .wL{transform-origin:138px 200px}.lg-m .wR{transform-origin:161px 170px}
+.lg-w{display:block;fill:currentColor}
+@keyframes flapL{30%{transform:rotate(9deg)}60%{transform:rotate(-5deg)}}@keyframes flapR{30%{transform:rotate(-9deg)}60%{transform:rotate(5deg)}}
+.ld{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer}
+.ld i{position:absolute;top:0;bottom:0;left:0;width:calc(25% + 1px);background:#141110;transition:transform .8s cubic-bezier(.75,0,.2,1)}.ld i:nth-of-type(2){left:25%;transition-delay:.07s}.ld i:nth-of-type(3){left:50%;transition-delay:.14s}.ld i:nth-of-type(4){left:75%;transition-delay:.21s}
+.ld.out i{transform:translateY(-101%)}.ld.out{pointer-events:none}
+.ld-c{position:relative;display:grid;justify-items:center;gap:clamp(20px,3.4vh,34px)}.ld .lg-m{width:min(66vw,44vh,430px);stroke:url(#ldg);stroke-width:4.7;transform-origin:0 0}
+.ld path{stroke-dasharray:1 1.2}.ld .lg-m path{animation:ld-draw 1s cubic-bezier(.5,0,.2,1) both}
+.ld .dg path{animation-duration:1.5s}.ld .dg path+path{animation-duration:.4s;animation-delay:.8s}
+.ld .wL path,.ld .wR path{animation-delay:.45s}.ld g path:nth-child(2){animation-delay:.7s}.ld .wL path:nth-child(3),.ld .wR path:nth-child(3){animation-delay:.85s}.ld .wL path:nth-child(4),.ld .wR path:nth-child(4){animation-delay:1s}
+@keyframes ld-draw{0%{stroke-dashoffset:1.05;opacity:0}4%{opacity:1}100%{stroke-dashoffset:0}}
+.ld .wL{animation:flapL .7s 1.65s ease-in-out}.ld .wR{animation:flapR .7s 1.65s ease-in-out}
+.ld-w{width:min(44vw,30vh,270px);fill:#F1E8DC;transition:opacity .25s}.ld-w path{animation:ld-word .6s 1.2s cubic-bezier(.2,.8,.2,1) both}.ld-w path+path{animation-delay:1.32s}.ld.out .ld-w{opacity:0}
+@keyframes ld-word{from{opacity:0;transform:translateY(14px)}}.ld-w path+path{--x:14.3px}@keyframes ld-word2{from{opacity:0;transform:translate(14.3px,14px)}to{transform:translate(14.3px,0)}}.ld-w path+path{animation-name:ld-word2}
+@media (max-width:820px){.ld i,.ld i:nth-of-type(n){left:0;top:0;width:100%;bottom:auto;height:calc(25% + 1px)}.ld i:nth-of-type(2){top:25%}.ld i:nth-of-type(3){top:50%}.ld i:nth-of-type(4){top:75%}.ld.out i{transform:translateX(-101%)}.ld.out i:nth-of-type(even){transform:translateX(101%)}}
