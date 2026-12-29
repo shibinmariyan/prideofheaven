@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#242220">
+<title>Pride of Heaven | European Dobermans in Trivandrum</title>
+<meta name="description" content="Meet the European Dobermans of Pride of Heaven in Trivandrum. See our star dogs, puppies and services, then call us.">
+<link rel="icon" type="image/svg+xml" href="../shared/logo.svg">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/content.js"></script><script src="data.js"></script><script src="site.js"></script>
+</head>
+<body>
+<script>Site.header('home')</script>
+<main id="main" tabindex="-1">
+<div class="start">
+<section class="open"><h1>European Dobermans, bred in Trivandrum</h1>
+<img class="dog" src="img/cut-hero.webp" width="900" height="1349" alt="Black and tan Doberman in a red collar, looking at you" fetchpriority="high">
+<div class="go"><a class="btn" href="dogs.html?show=star">Meet our star dogs</a><a class="btn light" href="puppies.html">View available puppies</a></div></section>
+<script>Site.listing()</script>
+</div>
+<section class="sec"><div class="sec-h"><h2>Our star dogs</h2><a class="link" href="dogs.html">See all dogs</a></div>
+<script>Site.html(function(P,C,s){return '<ul class="cards four">'+C.dogs.filter(function(d){return d.star}).map(s.dogCard).join('')+'</ul>'})</script></section>
+<section class="sec"><div class="sec-h"><h2>Open litter</h2><a class="link" href="puppies.html">See all puppies</a></div>
+<script>Site.html(function(P,C,s){return s.litterCard(C.litters.filter(function(l){return l.free})[0],'stone')})</script></section>
+<section class="sec"><div class="sec-h"><h2>Customer feedback</h2></div>
+<div class="says"><div class="say"><h3>Google review</h3><p>A genuine Google review will appear here, in the reviewer’s own words.</p><p class="by">Reviewer’s name</p></div>
+<div class="say"><h3>Google review</h3><p>Each review keeps its name, rating and date.</p><p class="by">Reviewer’s name</p></div>
+<div class="say"><h3>Google review</h3><p>A link to read all reviews on Google goes here too.</p><p class="by">Reviewer’s name</p></div></div></section>
+<section class="sec"><div class="reach"><h2>Talk to us</h2><p>Call us about a dog, a puppy or a visit. For general questions, such as visiting hours, send a WhatsApp message.</p>
+<script>Site.html(function(P,C,s){return '<div class="do"><a class="btn" href="'+P.tel+'">'+s.ic('call')+P.callLabel+'</a><a class="btn light" href="'+P.wa+'" target="_blank" rel="noopener">'+s.ic('wa')+P.waLabel+'</a></div>'})</script>
+<img class="dog" src="img/cut-call.webp" width="640" height="674" alt="" loading="lazy"></div></section>
+</main>
+<script>Site.footer('home')</script>
+</body>
+</html>
