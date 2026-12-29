@@ -8,6 +8,9 @@
   "assets": {
     "directory": "."
   },
+  // Needed by "wrangler preview", which Cloudflare runs for branches other than main.
+  // Empty because the previews use the same settings as above.
+  "previews": {},
   "observability": {
     "enabled": false,
     "head_sampling_rate": 1,
